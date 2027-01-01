@@ -189,9 +189,9 @@ export async function generateCollegeReply(params: {
 
   const retrieval = findRelevantEntries(params.question, params.infoRecords, params.faqs);
   const systemInstruction = buildSystemInstruction(
-    params.infoRecords,
-    params.faqs,
-    params.language
+  retrieval.relevantInfo,
+  retrieval.relevantFaqs,
+  params.language
   );
 
   // Build stateless multi-turn input steps (store: false)
