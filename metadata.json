@@ -1,0 +1,6 @@
+{
+  "name": "RCE College Enquiry Chatbot",
+  "description": "AI-powered bilingual college enquiry chatbot and admin knowledge portal for Ramachandra College of Engineering (Autonomous), Eluru, Andhra Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

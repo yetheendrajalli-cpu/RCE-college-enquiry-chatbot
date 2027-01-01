@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #061529;
+  --color-navy-900: #0b2240;
+  --color-navy-800: #133159;
+  --color-navy-700: #1d4475;
+  --color-amber-rce: #c97a16;
+  --color-amber-rce-dark: #a6620f;
+  --color-cerulean-rce: #0e85b5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #0e85b5;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth compositor-only animations respecting reduced motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes subtleBounce {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.typing-dot {
+  animation: subtleBounce 1.2s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* Subtle institutional 3D card tilt hover (subtle, restrained, compositor-only) */
+.card-lift {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -10px rgba(11, 34, 64, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .typing-dot {
+    animation: none;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
