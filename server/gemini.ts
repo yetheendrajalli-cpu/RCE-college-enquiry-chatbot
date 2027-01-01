@@ -261,6 +261,7 @@ export async function generateCollegeReply(params: {
       throw err;
     }
     const rawMessage = err instanceof Error ? err.message : 'Gemini API request failed.';
+    console.error('Gemini API error:', rawMessage);
     const lower = rawMessage.toLowerCase();
     if (lower.includes('429') || lower.includes('resource_exhausted') || lower.includes('quota')) {
       throw new GeminiUnavailableError(
